@@ -3,6 +3,7 @@ Trophy model handlers define how a Trophy looks. These handlers are available by
 ### `pedestal`
 Renders only the trophie's pedestal.
 
+
 ### `basic`
 Renders any model on top of the pedestal. Wavefront (`.obj`) and Techne (`.tcn`) models are supported by default.
 
@@ -11,6 +12,7 @@ Renders any model on top of the pedestal. Wavefront (`.obj`) and Techne (`.tcn`)
 |:---:|:---:|:---:|:---:|:---|
 |model|String|[Resource Location](https://minecraft.wiki/w/Resource_location)|*Required*|If no namespace is specified, `amazingtrophies:models/` is prepended.|
 |texture|String|[Resource Location](https://minecraft.wiki/w/Resource_location)|*Required*|If no namespace is specified, `amazingtrophies:textures/blocks/` is prepended.|
+
 
 ### `entity`
 Renders any entity on top of the pedestal.
