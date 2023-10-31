@@ -1,4 +1,4 @@
-Condition Handlers define *when* an achievement or a trophy is awarded. These handlers are available by default:
+Condition Handlers define *when* an achievement or a trophy is awarded. Custom Condition Handlers can be added by calling `AmazingTrophiesAPI::registerConditionHandler` during the preInit phase of your mod. These handlers are available by default:
 
 ### `achievement`
 Triggers when the player gains the specified achievement.
