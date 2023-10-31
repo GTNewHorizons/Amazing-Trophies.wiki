@@ -1,4 +1,4 @@
-Trophy model handlers define how a Trophy looks. These handlers are available by default:
+Trophy Model Handlers define how a Trophy looks. Custom Trophy Model Handlers can be added by calling `AmazingTrophiesAPI::registerTrophyModelHandlerProvider` (client-side only) during the preInit phase of your mod. These handlers are available by default:
 
 ### `pedestal`
 Renders only the trophie's pedestal.
