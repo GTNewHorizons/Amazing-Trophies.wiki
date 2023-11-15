@@ -27,6 +27,6 @@ The required String property `type` specifies the [Condition Handler](https://gi
 #### `icon` Properties
 |Name|Type|Format/Range|Default|Notes|
 |:---:|:---:|:---:|:---:|:---|
-|item|String|registry name|*Required*|`minecraft:` can be omitted.|
+|registryName|String|registry name|*Required*|`minecraft:` can be omitted.|
 |meta|int|0 - 32766|0||
 |nbt|String|[SNBT](https://minecraft.wiki/w/NBT_format#SNBT_format) compound|null||
