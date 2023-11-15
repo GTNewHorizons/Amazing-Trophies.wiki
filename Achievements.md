@@ -14,7 +14,7 @@ Custom Achievements can be defined by calling `AmazingTrophiesAPI::registerAchie
 |:---:|:---:|:---:|:---|
 |id|String|*Required*|The id is used when registering the achievement and for localization. **Once set, do not change this property unless you know what you are doing!**|
 |condition|Object|null|The [condition](https://github.com/GTNewHorizons/Amazing-Trophies/wiki/Condition-Handlers) which must be met in order to complete this achievement. If null, the achievement can never be completed.|
-|page|String|*Required*|The name of the achievement page to display this on. If the specified page does not exist, it will be created.|
+|page|String|null|The name of the achievement page to display this on. If null, the achievement will be displayed on the default Minecraft page. If the specified page does not exist, it will be created.|
 |x|int|*Required*|The horizontal coordinate of the achievment on the achievement page.|
 |y|int|*Required*|The vertical coordinate of the achievment on the achievement page.|
 |parent|String|null|The stat ID of the achievement which must be completed before this is unlocked. If null, this achievement can always be completed. The stat ID for vanilla achievements is `achievement.` followed by its resource location. You can see a list of all vanilla achievements [here](https://minecraft.wiki/w/Achievement/Java_Edition). To set another custom achievement as parent, simply use their id. **The parent achievement must be registered before this!**|
