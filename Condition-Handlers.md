@@ -9,6 +9,13 @@ Triggers when the player gains the specified achievement.
 |:---:|:---:|:---:|:---:|:---|
 |id|String|Stat ID|*Required*|Stat ID for vanilla achievements is `achievement.` followed by its resource location. You can see a list of all achievements [here](https://minecraft.wiki/w/Achievement/Java_Edition).|
 
+#### Example
+Triggers when the Inventory is opened for the first time.
+```json
+"type": "achievement",
+"id": "achievement.openInventory"
+```
+
 
 ### `attack.entity`
 Triggers when the player attacks an living entity.
@@ -24,12 +31,50 @@ Any combination of these properties is allowed.
 |entities|String array|entity name or fully qualified class name|[]|Combining entity names and classes is allowed.|
 |isEntitiesAllowList|boolean||false|true = allow list, false = deny list|
 
+#### Examples
+*Example 1:* Triggers if the player deals at least 5 damage to any living entity.
+```json
+"type": "attack.entity",
+"damage": 5.0
+```
+
+*Example 2:* Triggers only if the player shoots any living entity with an Arrow.
+```json
+"type": "attack.entity",
+"damageTypes": [
+    "arrow"
+],
+"isDamageTypesAllowList": true
+```
+
+*Example 3:* Triggers only if the player is attacking a Pig.
+```json
+"type": "attack.entity",
+"entities": [
+    "Pig"
+],
+"isEntitiesAllowList": true
+```
+
+*Example 4:* Triggers only if the player is attacking a Cow or a Sheep.
+```json
+"type": "attack.entity",
+"entities": [
+    "net.minecraft.entity.passive.EntityCow",
+    "net.minecraft.entity.passive.EntitySheep"
+],
+"isEntitiesAllowList": true
+```
+
 
 ### `attack.player`
 Triggers when a living entity attacks the player.
 <br />*Implementation note: Listens to [`net.minecraftforge.event.entity.living.LivingAttackEvent`](https://github.com/MinecraftForge/MinecraftForge/blob/1.7.10/src/main/java/net/minecraftforge/event/entity/living/LivingAttackEvent.java).*
 
 #### Properties
+*See `attack.entity`.*
+
+#### Examples
 *See `attack.entity`.*
 
 
@@ -43,6 +88,13 @@ Triggers when the player breaks the specified block.
 |block|String|registry name|*Required*|`minecraft:` can be omitted.|
 |meta|int|0 - 32767|32767|32767 is the wildcard value. If it's specified, all variants of the block are accepted.|
 
+#### Example
+Triggers if the player breaks either normal or Red Sand.
+```json
+"type": "block.break",
+"block": "minecraft:sand"
+```
+
 
 ### `block.interact`
 Triggers when the player interacts with the specified block.
@@ -51,12 +103,18 @@ Triggers when the player interacts with the specified block.
 #### Properties
 *See `block.break`.*
 
+#### Example
+*See `block.break`.*
+
 
 ### `block.place`
 Triggers when the player places the specified block.
 <br />*Implementation note: Listens to [`net.minecraftforge.event.world.BlockEvent$PlaceEvent`](https://github.com/MinecraftForge/MinecraftForge/blob/1.7.10/src/main/java/net/minecraftforge/event/world/BlockEvent.java#L122-L148).*
 
 #### Properties
+*See `block.break`.*
+
+#### Example
 *See `block.break`.*
 
 
@@ -69,6 +127,13 @@ Triggers when the player opens the specified container.
 |:---:|:---:|:---:|:---:|:---|
 |containers|String array|fully qualified class name|*Required*||
 
+#### Example
+Triggers if the player opens a Beacon's inventory.
+```json
+"type": "container.open",
+"containers": "net.minecraft.inventory.ContainerBeacon"
+```
+
 
 ### `death`
 Triggers when the player dies.
@@ -79,6 +144,14 @@ Triggers when the player dies.
 |:---:|:---:|:---:|:---:|:---|
 |sources|String array|Damage type|[]|Vanilla damage types are: `inFire`, `onFire`, `lava`, `inWall`, `drown`, `starve`, `cactus`, `fall`, `outOfWorld`, `generic`, `magic`, `wither`, `anvil`, `fallingBlock`.|
 |isSourcesAllowList|boolean||false|true = allow list, false = deny list|
+
+#### Example
+Triggers only if the player uses /kill or falls out of the world.
+```json
+"type": "death",
+"sources": "outOfWorld",
+"isSourcesAllowList": true
+```
 
 
 ### `dimension.join`
@@ -92,15 +165,35 @@ Either `id` or `provider` must be specified.
 |id|int||||
 |provider|String|fully qualified class name|||
 
+#### Examples
+*Example 1: Triggers if the player enters the End dimension.*
+```json
+"type": "dimension.join",
+"id": 1
+```
+
+*Example 2: Triggers if the player enters the Nether dimension.*
+```json
+"type": "dimension.join",
+"provider": "net.minecraft.world.WorldProviderHell"
+```
+
 
 ### `enderpearl`
-Triggers when the player throws an enderpearl the specified distance.
+Triggers when the player throws an Enderpearl the specified distance.
 <br />*Implementation note: Listens to [`net.minecraftforge.event.entity.living.EnderTeleportEvent`](https://github.com/MinecraftForge/MinecraftForge/blob/1.7.10/src/main/java/net/minecraftforge/event/entity/living/EnderTeleportEvent.java).*
 
 #### Properties
 |Name|Type|Format/Range|Default|Notes|
 |:---:|:---:|:---:|:---:|:---|
 |distance|double|||Minimum distance the enderpearl is thrown|
+
+#### Example
+Triggers if the player teleports a distance of at least 5 blocks using an Enderpearl.
+```json
+"type": "enderpearl",
+"distance": 5.0
+```
 
 
 ### `explosion`
@@ -112,6 +205,13 @@ Triggers when the player causes an explosion.
 |:---:|:---:|:---:|:---:|:---|
 |size|float||0.0|Minimum explosion size|
 
+#### Example
+Triggers only if the player causes an explosion (note: igniting TNT only counts when done with Flint and Steel) of size 2 or larger.
+```json
+"type": "explosion",
+"size": 2.0
+```
+
 
 ### `fall`
 Triggers when the player falls down.
@@ -121,6 +221,13 @@ Triggers when the player falls down.
 |Name|Type|Format/Range|Default|Notes|
 |:---:|:---:|:---:|:---:|:---|
 |distance|float||0.0|Minimum fall distance|
+
+#### Example
+Triggers if the player falls at least 20 blocks (note: is not triggered if the player is able to fly).
+```json
+"type": "fall",
+"distance": 20.0
+```
 
 
 ### `heal`
@@ -132,6 +239,13 @@ Triggers when the player regains health points.
 |:---:|:---:|:---:|:---:|:---|
 |amount|float||0.0|Minimum amount of restored health points|
 
+#### Example
+Triggers if the player heals themselves by at least 5 HP.
+```json
+"type": "heal",
+"amount": 5.0
+```
+
 
 ### `interact.entity`
 Triggers when the player interacts with an entity.
@@ -141,6 +255,13 @@ Triggers when the player interacts with an entity.
 |Name|Type|Format/Range|Default|Notes|
 |:---:|:---:|:---:|:---:|:---|
 |targets|String array|entity name or fully qualified class name|[]|Combining entity names and classes is allowed.|
+
+#### Example
+Triggers if the player interacts with an Item Frame.
+```json
+"type": "interact.entity",
+"targets": "net.minecraft.entity.item.EntityItemFrame"
+```
 
 
 ### `item.craft`
@@ -154,6 +275,13 @@ Triggers when the player crafts the specified item.
 |meta|int|0 - 32767|32767|32767 is the wildcard value. If it's specified, all variants of the block are accepted.|
 |nbt|String|[SNBT](https://minecraft.wiki/w/NBT_format#SNBT_format) compound|null||
 
+#### Example
+Triggers if the player crafts a Diamond Axe.
+```json
+"type": "item.craft",
+"item": "minecraft:diamond_axe"
+```
+
 
 ### `item.drop`
 Triggers when the player crafts the specified item.
@@ -161,6 +289,25 @@ Triggers when the player crafts the specified item.
 
 #### Properties
 *See `item.craft`.*
+
+#### Examples
+*Example 1:* Triggers if the player drops any diamond sword.
+```json
+"type": "item.drop",
+"item": "minecraft:diamond_sword"
+```
+*Example 2:* Triggers only if the player drops a Diamond Sword which was damaged exactly once.
+```json
+"type": "item.drop",
+"item": "minecraft:diamond_sword",
+"meta": 1
+```
+*Example 3:* Triggers only if the player drops a diamond sword with the given NBT (but any damage).
+```json
+"type": "item.drop",
+"item": "minecraft:diamond_sword",
+"nbt": "{display:{Lore:[Test]}}"
+```
 
 
 ### `item.pickup`
@@ -170,6 +317,13 @@ Triggers when the player picks up the specified item.
 #### Properties
 *See `item.craft`.*
 
+#### Example
+Triggers if the player picks up any Dirt itemstack.
+```json
+"type": "item.pickup",
+"item": "minecraft:dirt"
+```
+
 
 ### `item.smelt`
 Triggers when the player crafts the specified item.
@@ -177,6 +331,14 @@ Triggers when the player crafts the specified item.
 
 #### Properties
 *See `item.craft`.*
+
+#### Example
+Triggers if the player takes Charcoal from the output slot of a Furnace.
+```json
+"type": "item.smelt",
+"item": "minecraft:coal",
+"meta": 1
+```
 
 
 ### `item.use.start`
@@ -186,6 +348,13 @@ Triggers when the player starts using the specified item.
 #### Properties
 *See `item.craft`.*
 
+#### Example
+Triggers if the player starts eating an Apple.
+```json
+"type": "item.use.start",
+"item": "minecraft:apple"
+```
+
 
 ### `item.use.stop`
 Triggers when the player stops using the specified item before the use duration timed out (e.g. stop eating an Apple half way through).
@@ -194,6 +363,13 @@ Triggers when the player stops using the specified item before the use duration 
 #### Properties
 *See `item.craft`.*
 
+#### Example
+Triggers if the player stops using a Bow before it is fully drawn.
+```json
+"type": "item.use.stop",
+"item": "minecraft:bow"
+```
+
 
 ### `item.use.finish`
 Triggers when the player finishes using the specified item.
@@ -201,6 +377,13 @@ Triggers when the player finishes using the specified item.
 
 #### Properties
 *See `item.craft`.*
+
+#### Example
+Triggers if the player uses a potion.
+```json
+"type": "item.use.finish",
+"item": "minecraft:potion"
+```
 
 
 ### `kill`
@@ -213,10 +396,24 @@ Triggers when the player kills a living entity.
 |targets|String array|entity name or fully qualified class name|[]|Combining entity names and classes is allowed.|
 |isTargetsAllowList|boolean||false|true = allow list, false = deny list|
 
+#### Example
+Triggers if the player kills a Zombie or (Wither) Skeleton.
+```json
+"type": "kill",
+"targets": [
+    "Zombie",
+    "Skeleton"
+],
+"isTargetsAllowList": true
+```
+
 
 ### `lightning`
 Triggers when the player is struck by lightning.
 <br />*Implementation note: Listens to [`net.minecraftforge.event.entity.EntityStruckByLightningEvent`](https://github.com/MinecraftForge/MinecraftForge/blob/1.7.10/src/main/java/net/minecraftforge/event/entity/EntityStruckByLightningEvent.java).*
+
+#### Properties
+This condition handler doesn't have any properties.
 
 
 ### `xp`
@@ -227,3 +424,10 @@ Triggers when the player absorbs the specified amount of experience points via a
 |Name|Type|Format/Range|Default|Notes|
 |:---:|:---:|:---:|:---:|:---|
 |amount|float||0.0|Minimum amount of absorbed experience points|
+
+#### Example
+Triggers if the player picks up at least 5 XP in a single orb.
+```json
+"type": "xp",
+"amount": 5.0
+```
